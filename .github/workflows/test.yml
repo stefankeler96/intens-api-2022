@@ -22,4 +22,4 @@ jobs:
         run: mvn clean install -DskipTests
 
       - name: Run tests
-        run: mvn test -Dtest=Praksa2022ApplicationTest
+        run: mvn test -Dtest=intens.api.praksa2022.Praksa2022ApplicationTest
