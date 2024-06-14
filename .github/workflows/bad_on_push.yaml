@@ -1,13 +1,14 @@
-name: Build and Deploy
+name: Build and Test
 
 on:
-  push:
+  pull_request:
     branches:
       - master
 
 jobs:
-  build_and_deploy:
+  build_and_test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -19,15 +20,6 @@ jobs:
         with:
           java-version: 1.8
 
-      - name: Build Docker Image
+      - name: Build and run tests
         run: |
-          docker build -t praksa2022 .
-          docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
-          docker push your-docker-image-tag
-
-      - name: Deploy to Localhost
-        run: |
-          docker pull your-docker-image-tag
-          docker stop your-container
-          docker run -d -p 8080:8080 your-docker-image-tag
-
+          mvn clean verify
