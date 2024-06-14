@@ -7,3 +7,4 @@
 7. Napravljene 2 skripte:
 8. Pull Request Test (pokrece se automatski prilikom kreiranja PR nad master granom i treba da izvrsi testove)
 9. Build and Deploy (pokrece se automatski prilikom pusha na master granu i treba da izvrsava build apia, pakovanje i odlaganje docker slike na repo po zelji i zamenu stare za novu sliku na odabranom cloud provideru ili lokalu)
+10. Test izmena u kodu i aktiviranje skripti
