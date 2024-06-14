@@ -24,7 +24,9 @@ jobs:
           docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
           docker push your-docker-image-tag
 
-      - name: Deploy to Cloud Provider (example)
-        run: |
-          ssh user@your-server 'docker pull your-docker-image-tag && docker stop your-container && docker run -d -p 8080:8080 your-docker-image-tag'
+      - name: Deploy to Localhost
+  run: |
+    docker pull your-docker-image-tag
+    docker stop your-container
+    docker run -d -p 8080:8080 your-docker-image-tag
 
