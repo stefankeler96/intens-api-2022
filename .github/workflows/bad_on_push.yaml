@@ -30,4 +30,3 @@ jobs:
           docker stop praksa2-container || true
           docker run -d -p 8080:8080 --name praksa2-container praksa2022
 
-      distribution: ubuntu-20.04
