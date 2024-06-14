@@ -1,0 +1,30 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v2
+        with:
+          java-version: 17
+
+      - name: Build Docker Image
+        run: |
+          docker build -t your-docker-image-tag .
+          docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
+          docker push your-docker-image-tag
+
+      - name: Deploy to Cloud Provider (example)
+        run: |
+          ssh user@your-server 'docker pull your-docker-image-tag && docker stop your-container && docker run -d -p 8080:8080 your-docker-image-tag'
+
