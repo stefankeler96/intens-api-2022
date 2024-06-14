@@ -18,17 +18,17 @@ jobs:
         with:
           java-version: '17'
           distribution: 'adopt'
+          cache: maven
 
       - name: Build Docker Image
         run: |
           docker build -t praksa2022 .
           docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
-          docker push praksa2022
+          docker tag praksa2022:latest ${{ secrets.DOCKER_REGISTRY }}/praksa2022:latest
+          docker push ${{ secrets.DOCKER_REGISTRY }}/praksa2022:latest
 
-      - name: Deploy to Localhost
+      - name: Deploy to Cloud Provider
         run: |
-          docker pull praksa2022
+          docker pull ${{ secrets.DOCKER_REGISTRY }}/praksa2022:latest
           docker stop praksa2-container || true
-          docker run -d -p 8080:8080 --name praksa2-container praksa2022
-
-
+          docker run -d -p 8080:8080 --name praksa2-container ${{ secrets.DOCKER_REGISTRY }}/praksa2022:latest
