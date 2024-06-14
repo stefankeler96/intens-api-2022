@@ -1,25 +1,32 @@
-name: Build and Test
+name: Build and Deploy
 
 on:
-  pull_request:
+  push:
     branches:
       - master
 
 jobs:
-  build_and_test:
+  build_and_deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/checkout@v2
 
       - name: Set up JDK 1.8
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v2
         with:
           java-version: 1.8
 
-      - name: Build and run tests
+      - name: Build Docker Image
         run: |
-          mvn clean verify
+          docker build -t praksa2022 .
+          docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
+          docker push praksa2022
+
+      - name: Deploy to Localhost
+        run: |
+          docker pull praksa2022
+          docker stop praksa2022-container || true
+          docker run -d -p 8080:8080 --name praksa2022-container praksa2022
+
