@@ -29,4 +29,3 @@ jobs:
           docker pull praksa2022
           docker stop praksa2-container || true
           docker run -d -p 8080:8080 --name praksa2-container praksa2022
-
