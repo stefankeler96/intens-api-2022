@@ -26,9 +26,3 @@ jobs:
         run: |
           docker tag intens-api-2022 ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
           docker push ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
-
-
-      - name: Pull and Run Docker container locally
-        run: |
-          docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
-          docker run -d -p 8085:8085 --name intens-api-2022-local ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
