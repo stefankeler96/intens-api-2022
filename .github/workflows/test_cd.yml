@@ -17,10 +17,12 @@ jobs:
         uses: docker/setup-buildx-action@v1
 
       - name: Build Docker image
-        run: |
-          docker build -t intens-api-2022 .
+        run: docker build -t intens-api-2022 .
 
-      - name: Run Docker container
-        run: |
-          docker run -d -p 8085:8085 --name intens-api-2022 intens-api-2022
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKER_HUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_HUB_USERNAME }}" --password-stdin
 
+      - name: Push to Docker Hub
+        run: |
+          docker tag intens-api-2022 ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
+          docker push ${{ secrets.DOCKER_HUB_USERNAME }}/intens-api-2022:latest
