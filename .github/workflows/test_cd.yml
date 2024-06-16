@@ -22,5 +22,5 @@ jobs:
 
       - name: Run Docker container
         run: |
-          docker run -d -p 8084:8084 --name intens-api-2022 intens-api-2022
+          docker run -d -p 8085:8085 --name intens-api-2022 intens-api-2022
 
