@@ -7,7 +7,6 @@ on:
 
 jobs:
   build-and-test:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -19,6 +18,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '11'
+
+      - name: Create .env file
+        run: |
+          echo "PORT=8085" > .env
 
       - name: Build with Maven
         run: mvn clean package -DskipTests
