@@ -1,13 +1,14 @@
+# Build stage
+FROM maven:3.8.1-openjdk-8-slim AS build
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Runtime stage  
 FROM openjdk:8-jre-slim
-
-# Set the PORT environment variable
 ENV PORT=8080
-
-# Copy the jar file to the container
-COPY target/*.jar app.jar
-
-# Expose port 8080
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
-
-# Run the application
 ENTRYPOINT ["java","-jar","/app.jar"]
