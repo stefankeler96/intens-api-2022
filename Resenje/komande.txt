@@ -1,0 +1,11 @@
+//offline pokretanje projekta
+
+mvnw package && java -jar target/praksa2022-0.0.1-SNAPSHOT.jar
+
+//kreiranje slike
+
+docker build -t intenspraksaimage .
+
+//pokretanje kontejnera na portu 8080
+
+docker run --name intenspraksacontainer -e PORT=8080 -p 8080:8080 -t intenspraksaimage
