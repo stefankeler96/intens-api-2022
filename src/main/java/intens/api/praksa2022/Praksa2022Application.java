@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class Praksa2022Application {
-
+//proba
 	public static void main(String[] args) {
 		SpringApplication.run(Praksa2022Application.class, args);
 	}
